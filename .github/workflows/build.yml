@@ -43,7 +43,7 @@ jobs:
 
       - name: Extract Project ZIP
         run: |
-          unzip -o StylishKeyboardPro.zip -d extracted
+          unzip -o "StylishKeyboardPro (1).zip" -d extracted
 
       - name: Locate Android Project
         run: |
@@ -56,6 +56,7 @@ jobs:
 
           PROJECT_DIR=$(dirname "$PROJECT_FILE")
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          echo "Android project found: $PROJECT_DIR"
 
       - name: Build APK
         run: gradle -p "$PROJECT_DIR" assembleDebug --stacktrace
