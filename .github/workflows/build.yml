@@ -31,16 +31,17 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Accept Android Licenses
+        run: yes | sdkmanager --licenses || true
+
       - name: Install Android SDK
         run: |
-          sdkmanager --licenses
           sdkmanager "platforms;android-35"
           sdkmanager "build-tools;35.0.0"
 
       - name: Extract Project ZIP
         run: |
           unzip -o StylishKeyboardPro.zip -d extracted
-          find extracted -maxdepth 4 -type f | head -100
 
       - name: Locate Android Project
         run: |
